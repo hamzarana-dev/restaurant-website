@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodi | Premium Culinary Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #39DB4A;
+            --primary-dark: #2ebc3c;
+            --secondary: #FF6868;
+            --text-main: #1e1e1e;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .section-container { padding: 100px 8%; overflow: hidden; }
+        .subtitle { color: var(--secondary); font-size: 15px; font-weight: 700; letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase; }
+        .section-title { font-size: 45px; font-weight: 800; color: #000; line-height: 1.2; margin-bottom: 50px; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.23, 1, 0.32, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: all 1s cubic-bezier(0.23, 1, 0.32, 1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: all 1s cubic-bezier(0.23, 1, 0.32, 1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 15px 8%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #000;
+            letter-spacing: -1px;
+        }
+
+        .logo span:first-child {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(57, 219, 74, 0.4);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 45px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            transition: var(--transition);
+            border-radius: 10px;
+        }
+
+        nav ul li a:hover:after { width: 30px; }
+        nav ul li a:hover { color: var(--primary); }
+
+        .header-btns {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .icon-btn:hover { transform: scale(1.1); }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 50px;
+            border: 2px solid #fff;
+        }
+
+        .contact-btn {
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(57, 219, 74, 0.25);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(57, 219, 74, 0.4);
+            background: var(--primary-dark);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 8% 50px;
+            gap: 50px;
+            background: radial-gradient(circle at 80% 20%, rgba(57, 219, 74, 0.08), transparent 40%);
+            overflow: hidden;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            z-index: 10;
+        }
+
+        .hero-text h1 {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #000;
+            letter-spacing: -2px;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            max-width: 580px;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .btn-order {
+            background: var(--primary);
+            color: white;
+            padding: 22px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 25px 50px rgba(57, 219, 74, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-order:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 30px 60px rgba(57, 219, 74, 0.4);
+        }
+
+        .watch-link {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .watch-link:hover { color: var(--primary); }
+
+        .play-circle {
+            width: 65px;
+            height: 65px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .watch-link:hover .play-circle {
+            transform: scale(1.1);
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .visual-circle {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        .main-hero-img {
+            width: 110%;
+            height: auto;
+            z-index: 10;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.12));
+            transition: var(--transition);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .hero-visual:hover .main-hero-img {
+            transform: scale(1.02) rotate(2deg);
+        }
+
+        .hot-badge {
+            position: absolute;
+            top: 15%;
+            left: -10px;
+            background: rgba(255, 104, 104, 0.95);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 15px 35px rgba(255, 104, 104, 0.3);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .floating-footer-cards {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            z-index: 30;
+        }
+
+        .mini-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 18px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: var(--shadow-premium);
+            border: 1px solid var(--glass-border);
+            min-width: 240px;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .mini-card img {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-info h4 { font-size: 16px; margin-bottom: 4px; font-weight: 700; }
+        .stars { color: #fbc531; font-size: 12px; margin-bottom: 6px; }
+        .card-price { font-weight: 800; font-size: 18px; color: var(--text-main); }
+        .card-price span { color: var(--secondary); font-size: 14px; margin-right: 2px;}
+
+        .categories { text-align: center; }
+        .categories .subtitle, .categories .section-title { text-align: center; }
+        .category-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 50px; }
+        .cat-card { background: #fff; border-radius: 30px; padding: 40px 30px; width: 280px; box-shadow: var(--shadow-premium); transition: var(--transition); text-align: center; cursor: pointer; border: 2px solid transparent; }
+        .cat-card:hover { transform: translateY(-12px); border-color: rgba(57, 219, 74, 0.3); box-shadow: 0 25px 45px rgba(57, 219, 74, 0.15); }
+        .cat-img-box { width: 120px; height: 120px; background: rgba(57, 219, 74, 0.15); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .cat-card:hover .cat-img-box { transform: scale(1.1); background: rgba(57, 219, 74, 0.25); }
+        .cat-img-box img { width: 70px; height: 70px; object-fit: contain; }
+        .cat-card h3 { font-size: 22px; font-weight: 700; color: #1e1e1e; margin-bottom: 5px; }
+        .cat-card p { font-size: 16px; color: var(--text-muted); font-weight: 500; }
+
+        /* --- Special Dishes --- */
+        .dishes-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; }
+        .dishes-header h2 { margin-bottom: 0; text-align: left; }
+        .slider-arrows { display: flex; gap: 20px; }
+        .arrow-btn { width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 24px; cursor: pointer; transition: var(--transition); display: flex; justify-content: center; align-items: center; }
+        .arrow-btn.prev { background: #e0e0e0; color: #555; }
+        .arrow-btn.next { background: var(--primary); color: #fff; box-shadow: 0 10px 20px rgba(57, 219, 74, 0.3); }
+        .arrow-btn:hover { transform: scale(1.1); }
+        .arrow-btn:active { transform: scale(0.95); }
+
+        .dishes-grid { display: flex; gap: 35px; justify-content: space-between; flex-wrap: wrap; }
+        .dish-card { background: #fff; border-radius: 40px; padding: 35px; width: 31%; box-shadow: var(--shadow-premium); position: relative; transition: var(--transition); overflow: hidden; border: 2px solid transparent; }
+        .dish-card:hover { transform: translateY(-12px); border-color: rgba(57, 219, 74, 0.3); box-shadow: 0 30px 50px rgba(57, 219, 74, 0.15); }
+        .heart-btn { position: absolute; top: 0; right: 0; width: 65px; height: 65px; background: var(--primary); color: #fff; border-radius: 0 40px 0 35px; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; transition: var(--transition); }
+        .heart-btn:hover { background: #000; transform: scale(1.05); }
+        .dish-img { width: 220px; height: 220px; object-fit: cover; border-radius: 50%; margin: 20px auto 30px; display: block; box-shadow: 0 15px 30px rgba(0,0,0,0.1); transition: var(--transition); }
+        .dish-card:hover .dish-img { transform: scale(1.05) rotate(5deg); }
+        .dish-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .dish-card p.desc { color: var(--text-muted); font-size: 16px; margin-bottom: 25px; font-weight: 500; }
+        .dish-card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .dish-price { font-size: 26px; font-weight: 800; color: #000; }
+        .dish-price span { color: var(--secondary); font-size: 18px; margin-right: 4px; }
+        .dish-rating { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+        .split-section { display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+        .split-left, .split-right { flex: 1; }
+        .chef-image-container { position: relative; width: 100%; max-width: 480px; margin: 0 auto; display: flex; justify-content: center; }
+        
+        .chef-mask { position: relative; width: 400px; height: 480px; background: var(--primary); border-radius: 200px 200px 30px 30px; overflow: hidden; box-shadow: 0 30px 60px rgba(57, 219, 74, 0.2); }
+        .chef-img { width: 100%; height: 100%; object-fit: cover; z-index: 2; transition: var(--transition); }
+        .chef-mask:hover .chef-img { transform: scale(1.05); }
+
+        .chef-badge { position: absolute; bottom: 30px; right: 0px; background: #fff; padding: 15px 25px; border-radius: 40px; box-shadow: var(--shadow-premium); z-index: 3; font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 10px; transition: var(--transition); cursor: default;}
+        .chef-badge:hover { transform: translateY(-5px) scale(1.05); }
+        .floating-emoji { position: absolute; z-index: 3; font-size: 40px; animation: float 3s infinite ease-in-out; }
+        .emoji-1 { top: 35%; left: -20px; }
+        .emoji-2 { top: 50%; right: -10px; animation-delay: 1s; }
+
+        .testimonial-text { font-size: 20px; color: var(--text-muted); line-height: 1.8; margin-bottom: 45px; font-weight: 500; }
+        .customer-feedback { display: flex; align-items: center; gap: 25px; background: #fff; padding: 15px 25px; border-radius: 50px; display: inline-flex; box-shadow: var(--shadow-premium); border: 1px solid #f1f1f1; transition: var(--transition); cursor: pointer; }
+        .customer-feedback:hover { transform: translateY(-5px); box-shadow: 0 25px 45px rgba(0,0,0,0.1); }
+        .avatars { display: flex; }
+        .avatars img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; margin-left: -20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: var(--transition); }
+        .avatars img:first-child { margin-left: 0; }
+        .avatars img:hover { transform: scale(1.1); z-index: 5; }
+        .feedback-info .feedback-title { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+        .feedback-info .rating { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-muted); font-size: 16px; }
+        .feedback-info .rating b { color: #000; font-size: 18px; }
+
+        .services-text { font-size: 20px; color: var(--text-muted); line-height: 1.8; margin-bottom: 45px; font-weight: 500;}
+        .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .service-card { background: #fff; border-radius: 35px; padding: 45px 30px; text-align: center; box-shadow: var(--shadow-premium); transition: var(--transition); border: 2px solid transparent; cursor: pointer; }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-12px); box-shadow: 0 25px 45px rgba(57, 219, 74, 0.15); }
+        .service-icon { color: var(--primary); font-size: 50px; margin-bottom: 25px; transition: var(--transition); }
+        .service-card:hover .service-icon { transform: scale(1.2); }
+        .service-card h4 { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 15px; text-transform: uppercase; }
+        .service-card p { font-size: 16px; color: #888; font-weight: 500;}
+
+        footer { padding: 100px 8% 40px; background: #fff; margin-top: 50px; }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 60px; margin-bottom: 80px; }
+        .footer-col { flex: 1; min-width: 250px; }
+        .footer-logo { margin-bottom: 30px; }
+        .footer-col p.footer-desc { color: var(--text-muted); font-size: 18px; margin-bottom: 30px; line-height: 1.8; font-weight: 500; }
+        .footer-col h4 { font-size: 22px; font-weight: 700; margin-bottom: 35px; color: #000; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 20px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 18px; transition: var(--transition); font-weight: 500; }
+        .footer-links a:hover { color: var(--primary); padding-left: 8px; }
+        
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; border-top: 1px solid #efefef; padding-top: 40px; }
+        .social-links { display: flex; gap: 20px; }
+        .social-icon { width: 55px; height: 55px; background: #fcfcfc; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #333; text-decoration: none; font-size: 22px; transition: var(--transition); font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .social-icon:first-child { background: #39DB4A; color: white; box-shadow: 0 10px 20px rgba(57, 219, 74, 0.3); }
+        .social-icon:hover { transform: translateY(-8px); background: #39DB4A; color: white; box-shadow: 0 15px 30px rgba(57, 219, 74, 0.4); }
+        .copyright { color: var(--text-muted); font-size: 18px; font-weight: 500; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.1; } 50% { transform: scale(1.15); opacity: 0.15; } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 1200px) {
+            .hero-text h1 { font-size: 58px; }
+            .split-section { gap: 40px; }
+        }
+        @media (max-width: 992px) {
+            nav ul { display: none; }
+            .hero { flex-direction: column; text-align: center; padding-top: 180px; }
+            .hero-text p { margin: 0 auto 50px; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { width: 100%; margin-top: 60px; }
+            .floating-footer-cards { position: static; flex-wrap: wrap; margin-top: 40px; }
+            .visual-circle { width: 350px; height: 350px; }
+            .split-section { flex-direction: column; text-align: center; }
+            .dish-card { width: 48%; }
+            .chef-badge { right: 0; bottom: 10px; }
+            .emoji-1 { left: 0; }
+        }
+        @media (max-width: 768px) {
+            .dish-card { width: 100%; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 576px) {
+            .hero-text h1 { font-size: 42px; }
+            .hero-actions { flex-direction: column; gap: 20px; }
+            .contact-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span>F</span>OODI
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Offers</a></li>
+            </ul>
+        </nav>
+        <div class="header-btns">
+            <button class="icon-btn">🔍</button>
+            <button class="icon-btn">
+                👜 <span class="badge">2</span>
+            </button>
+            <button class="contact-btn">
+                <span>📞</span> Contact
+            </button>
+        </div>
+    </header>
+
+    <section class="hero reveal">
+        <div class="hero-text">
+            <h1>Dive into Delights Of Delectable <span>Food</span></h1>
+            <p>Where Each Plate Weaves a Story of Culinary Mastery and Passionate Craftsmanship. Experience the fine art of dining with our signature dishes.</p>
+            <div class="hero-actions">
+                <button class="btn-order" onclick="triggerOrder()">Order Now</button>
+                <a href="#" class="watch-link">
+                    <div class="play-circle">▶</div>
+                    Watch Video
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-circle"></div>
+            <div class="hot-badge">Hot spicy Food 🌶️</div>
+            
+            <img src="hero-food.png" alt="Featured Dish" class="main-hero-img">
+
+            <div class="floating-footer-cards">
+                <div class="mini-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200" alt="Noodles">
+                    <div class="card-info">
+                        <h4>Spicy noodles</h4>
+                        <div class="stars">★★★★☆</div>
+                        <p class="card-price"><span>$</span>18.00</p>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200" alt="Salad">
+                    <div class="card-info">
+                        <h4>Vegetarian salad</h4>
+                        <div class="stars">★★★★☆</div>
+                        <p class="card-price"><span>$</span>23.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container categories reveal">
+        <p class="subtitle">CUSTOMER FAVORITES</p>
+        <h2 class="section-title">Popular Catagories</h2>
+        <div class="category-grid">
+            <div class="cat-card reveal">
+                <div class="cat-img-box"><img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Main Dish"></div>
+                <h3>Main Dish</h3>
+                <p>(86 dishes)</p>
+            </div>
+            <div class="cat-card reveal" style="transition-delay: 0.1s;">
+                <div class="cat-img-box"><img src="https://cdn-icons-png.flaticon.com/512/3014/3014498.png" alt="Break Fast"></div>
+                <h3>Break Fast</h3>
+                <p>(12 break fast)</p>
+            </div>
+            <div class="cat-card reveal" style="transition-delay: 0.2s;">
+                <div class="cat-img-box"><img src="https://cdn-icons-png.flaticon.com/512/3173/3173426.png" alt="Dessert"></div>
+                <h3>Dessert</h3>
+                <p>(48 dessert)</p>
+            </div>
+            <div class="cat-card reveal" style="transition-delay: 0.3s;">
+                <div class="cat-img-box"><img src="https://cdn-icons-png.flaticon.com/512/2722/2722527.png" alt="Browse All"></div>
+                <h3>Browse All</h3>
+                <p>(255 Items)</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container special-dishes reveal">
+        <div class="dishes-header reveal-left">
+            <div>
+                <p class="subtitle">SPECIAL DISHES</p>
+                <h2 class="section-title">Standout Dishes<br>From Our Menu</h2>
+            </div>
+            <div class="slider-arrows">
+                <button class="arrow-btn prev">‹</button>
+                <button class="arrow-btn next">›</button>
+            </div>
+        </div>
+        <div class="dishes-grid">
+            <div class="dish-card reveal">
+                <div class="heart-btn">♡</div>
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80" alt="Fattoush salad" class="dish-img">
+                <h3>Fattoush salad</h3>
+                <p class="desc">Description of the item</p>
+                <div class="dish-card-footer">
+                    <div class="dish-price"><span>$</span>24.00</div>
+                    <div class="dish-rating">⭐ 4.9</div>
+                </div>
+            </div>
+            <div class="dish-card reveal" style="transition-delay: 0.15s;">
+                <div class="heart-btn">♡</div>
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" alt="Vegetable salad" class="dish-img">
+                <h3>Vegetable salad</h3>
+                <p class="desc">Description of the item</p>
+                <div class="dish-card-footer">
+                    <div class="dish-price"><span>$</span>26.00</div>
+                    <div class="dish-rating">⭐ 4.6</div>
+                </div>
+            </div>
+            <div class="dish-card reveal" style="transition-delay: 0.3s;">
+                <div class="heart-btn">♡</div>
+                <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&q=80" alt="Egg vegi salad" class="dish-img">
+                <h3>Egg vegi salad</h3>
+                <p class="desc">Description of the item</p>
+                <div class="dish-card-footer">
+                    <div class="dish-price"><span>$</span>23.00</div>
+                    <div class="dish-rating">⭐ 4.5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container split-section reveal">
+        <div class="split-left reveal-left">
+            <div class="chef-image-container">
+                <div class="chef-mask">
+                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&auto=format&fit=crop" alt="Premium Chef" class="chef-img">
+                </div>
+                <div class="floating-emoji emoji-1">😋</div>
+                <div class="floating-emoji emoji-2">🍕</div>
+                <div class="chef-badge">Our Best Chef 😁</div>
+            </div>
+        </div>
+        <div class="split-right reveal-right">
+            <p class="subtitle">TESTIMONIALS</p>
+            <h2 class="section-title">What Our Customers<br>Say About Us</h2>
+            <p class="testimonial-text">"I had the pleasure of dining at Foodi last night, and I'm still raving about the experience! The attention to detail in presentation and service was impeccable"</p>
+            <div class="customer-feedback">
+                <div class="avatars">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                    <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="User">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User">
+                </div>
+                <div class="feedback-info">
+                    <div class="feedback-title">Customer Feedback</div>
+                    <div class="rating">⭐ <b>4.9</b> (18.6k Reviews)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container split-section reveal">
+        <div class="split-left reveal-left">
+            <p class="subtitle">OUR STORY & SERVICES</p>
+            <h2 class="section-title">Our Culinary Journey<br>And Services</h2>
+            <p class="services-text">Rooted in passion, we curate unforgettable dining experiences and offer exceptional services, blending culinary artistry with warm hospitality.</p>
+            <button class="btn-order">Explore Menu</button>
+        </div>
+        <div class="split-right reveal-right">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🥗</div>
+                    <h4>CATERING</h4>
+                    <p>Delight your guests with our flavors and presentation</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⏱️</div>
+                    <h4>FAST DELIVERY</h4>
+                    <p>We deliver your order promptly to your door</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛒</div>
+                    <h4>ONLINE ORDERING</h4>
+                    <p>Explore menu & order with ease using our Online Ordering</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎁</div>
+                    <h4>GIFT CARDS</h4>
+                    <p>Give the gift of exceptional dining with Foodi Gift Cards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="reveal">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo footer-logo">
+                    <span>F</span>OODI
+                </div>
+                <p class="footer-desc">Savor the artistry where<br>every dish is a culinary<br>masterpiece</p>
+            </div>
+            <div class="footer-col">
+                <h4>Useful links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Main Menu</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">Menus</a></li>
+                    <li><a href="#">Reservation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li><a href="#">example@email.com</a></li>
+                    <li><a href="#">+64 958 248 966</a></li>
+                    <li><a href="#">Social media</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">▶</a>
+            </div>
+            <div class="copyright">Copyright © 2026 Dscode | All rights reserved</div>
+        </div>
+    </footer>
+
+    <script>
+        function triggerOrder() {
+            const btn = document.querySelector('.btn-order');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = "Processing...";
+            btn.style.opacity = "0.7";
+            btn.style.pointerEvents = "none";
+            
+            setTimeout(() => {
+                btn.innerHTML = "Added to Cart!";
+                btn.style.background = "#000";
+                btn.style.opacity = "1";
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = "#39DB4A";
+                    btn.style.pointerEvents = "auto";
+                }, 2000);
+            }, 1200);
+        }
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const elementsToReveal = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+            elementsToReveal.forEach(el => observer.observe(el));
+        });
+
+        document.querySelector('.logo').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
